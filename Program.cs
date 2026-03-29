@@ -111,6 +111,14 @@ class Program
         {
             throw new MyException("Ошибка: введите цифру 1 или 2");
         }
+        catch (OverflowException)
+        {
+            throw new MyException("Слишком большое число. Введите 1 или 2.");
+        }
+        catch (ArgumentNullException)
+        {
+            throw new MyException("Значение не может быть null.");
+        }
         catch (Exception ex)
         {
             throw new MyException("Произошла ошибка: " + ex.Message);
